@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnX - OAuth Fix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #3f51b5, #7986cb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #3f51b5;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            color: #ff4081;
+        }
+        
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .status.connected {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .status.error {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+        }
+        
+        .status.warning {
+            background: #fff8e1;
+            color: #f57c00;
+            border: 1px solid #ffecb3;
+        }
+        
+        .btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3367d6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn i {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .solution-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .step {
+            text-align: left;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #3f51b5;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #3f51b5;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .browser-list {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .browser-list li {
+            padding: 10px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .browser-list li i {
+            margin-right: 10px;
+            color: #3f51b5;
+        }
+        
+        .important-note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>LearnX</span>
+        </div>
+        
+        <h2>Google OAuth Error Fix</h2>
+        <p style="color: #666; margin-bottom: 20px;">Solving "Disallowed Useragent" Error</p>
+        
+        <div class="status error">
+            <i class="fas fa-exclamation-circle"></i> Error 403: disallowed_useragent
+        </div>
+        
+        <div class="solution-box">
+            <h3><i class="fas fa-info-circle"></i> Why This Happens</h3>
+            <p>Google blocks OAuth login attempts from embedded browsers (like WebView in apps). This is a security measure.</p>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <span>Use a Regular Browser</span>
+            <p>Open this page in one of these browsers:</p>
+            <ul class="browser-list">
+                <li><i class="fab fa-chrome"></i> Google Chrome</li>
+                <li><i class="fab fa-firefox"></i> Mozilla Firefox</li>
+                <li><i class="fab fa-edge"></i> Microsoft Edge</li>
+                <li><i class="fab fa-safari"></i> Safari (iOS/Mac)</li>
+            </ul>
+            <button class="btn" onclick="window.open(window.location.href, '_blank')">
+                <i class="fas fa-external-link-alt"></i> Open in New Browser Tab
+            </button>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">2</span>
+            <span>Try Firebase Hosting URL</span>
+            <p>Use your official Firebase hosting domain instead of localhost:</p>
+            <button class="btn btn-secondary" onclick="window.open('https://learn-x-79f0c.firebaseapp.com', '_blank')">
+                <i class="fas fa-external-link-alt"></i> Open learn-x-79f0c.firebaseapp.com
+            </button>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">3</span>
+            <span>Test Google Login</span>
+            <p>After opening in a proper browser, test the login:</p>
+            <button id="loginBtn" class="btn" onclick="loginWithGoogle()">
+                <i class="fab fa-google"></i> Sign in with Google
+            </button>
+            <div id="loginResult" class="status hidden" style="margin-top: 15px;"></div>
+        </div>
+        
+        <div class="important-note">
+            <h4><i class="fas fa-lightbulb"></i> Important Note</h4>
+            <p>If you're testing from a mobile device, make sure to use Chrome or Safari browser, not an in-app browser.</p>
+        </div>
+        
+        <div class="step">
+            <span class="step-number">4</span>
+            <span>For Production App</span>
+            <p>If you're building a mobile app, you need to use:</p>
+            <ul class="browser-list">
+                <li><i class="fas fa-mobile"></i> Firebase Authentication SDK for native apps</li>
+                <li><i class="fas fa-desktop"></i> Chrome Custom Tabs (Android)</li>
+                <li><i class="fas fa-desktop"></i> SFSafariViewController (iOS)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBSm8skGu3QTAr9SVNhrLcCvb1FnBHrhzc",
+            authDomain: "learn-x-79f0c.firebaseapp.com",
+            databaseURL: "https://learn-x-79f0c-default-rtdb.firebaseio.com",
+            projectId: "learn-x-79f0c",
+            storageBucket: "learn-x-79f0c.firebasestorage.app",
+            messagingSenderId: "740260192973",
+            appId: "1:740260192973:web:790cf91a04e45f620cbf84"
+        };
+
+        // Initialize Firebase
+        let auth;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            auth = firebase.auth();
+        } catch (error) {
+            console.error("Firebase initialization error:", error);
+        }
+
+        // Login with Google
+        function loginWithGoogle() {
+            if (!auth) {
+                showResult('loginResult', 'error', 'Firebase not initialized. Please refresh the page.');
+                return;
+            }
+            
+            showResult('loginResult', 'warning', 'Opening Google login...');
+            
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                
+                // Add scopes
+                provider.addScope('profile');
+                provider.addScope('email');
+                
+                auth.signInWithPopup(provider)
+                    .then((result) => {
+                        showResult('loginResult', 'connected', 'Login successful! User: ' + result.user.displayName);
+                        console.log("Login successful:", result.user);
+                    })
+                    .catch((error) => {
+                        console.error("Login error:", error);
+                        
+                        if (error.code === 'auth/popup-blocked') {
+                            showResult('loginResult', 'error', 'Popup was blocked. Please allow popups for this site.');
+                        } else if (error.code === 'auth/unauthorized-domain') {
+                            showResult('loginResult', 'error', 'Domain not authorized. Please try the Firebase hosting URL.');
+                        } else {
+                            showResult('loginResult', 'error', 'Error: ' + error.message);
+                        }
+                    });
+            } catch (error) {
+                showResult('loginResult', 'error', 'Error: ' + error.message);
+            }
+        }
+        
+        // Show result message
+        function showResult(elementId, type, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = 'status ' + type;
+            element.classList.remove('hidden');
+        }
+        
+        // Check if we're in a mobile app browser
+        function isInAppBrowser() {
+            return /(WebView|FBAN|FBAV|Twitter|Pinterest|LinkedIn)/i.test(navigator.userAgent);
+        }
+        
+        // Show warning if in in-app browser
+        window.onload = function() {
+            if (isInAppBrowser()) {
+                showResult('loginResult', 'error', 'You are using an in-app browser. Please open this page in Chrome, Safari, or Firefox.');
+            }
+        };
+    </script>
+</body>
+</html>
